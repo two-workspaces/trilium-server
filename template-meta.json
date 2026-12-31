@@ -4,5 +4,6 @@
   "description": "Open-source note-taking app and personal knowledge base, self-hosted",
   "category": "CMS",
   "image": "https://raw.githubusercontent.com/two-workspaces/trilium-server/main/icon.svg",
-  "id": "dcc82c48-be49-48cb-ad2f-2afc69220a1d"
+  "id": "dcc82c48-be49-48cb-ad2f-2afc69220a1d",
+  "published": true
 }
