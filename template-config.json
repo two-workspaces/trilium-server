@@ -1,0 +1,63 @@
+{
+  "buckets": {},
+  "services": {
+    "5e0d9b17-7992-4c58-9663-1e2668ce9aba": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/trilium-server/main/icon.svg",
+      "name": "Trilium",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/trilium-server",
+        "rootDirectory": null
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/api/health-check",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/home/node/trilium-data"
+      },
+      "volumeMounts": {
+        "70d27d21-6753-4793-89fd-3d8cf7592533": {
+          "mountPath": "/home/node/trilium-data"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "TRILIUM_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "The password you sign in with, generated at deploy. Used on the first start; change it later in Trilium's options.",
+          "isOptional": false
+        },
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Port Trilium listens on. The public domain points to it.",
+          "isOptional": false
+        },
+        "TRILIUM_DEMO_NOTES": {
+          "defaultValue": "true",
+          "description": "Start with Trilium's example notes. Set to false for an empty tree.",
+          "isOptional": true
+        },
+        "TRILIUM_LANGUAGE": {
+          "defaultValue": "en",
+          "description": "Interface language for the first start, such as en, de, es, fr or cn.",
+          "isOptional": true
+        },
+        "TZ": {
+          "defaultValue": "UTC",
+          "description": "Time zone for day notes and backups, such as Europe/Berlin.",
+          "isOptional": true
+        }
+      }
+    }
+  }
+}

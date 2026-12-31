@@ -1,0 +1,7 @@
+{
+  "name": "Trilium",
+  "short_name": "Trilium Server",
+  "description": "Open-source note-taking app and personal knowledge base, self-hosted",
+  "category": "CMS",
+  "image": "https://raw.githubusercontent.com/two-workspaces/trilium-server/main/icon.svg"
+}
