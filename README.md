@@ -29,7 +29,7 @@
 
 ### Implementation Details
 
-**Sign in.** Open the service's domain and enter `TRILIUM_PASSWORD` from the **Variables** tab. There is no user name: a Trilium server belongs to one person. The variable is only used on the first start, so change the password later in Trilium under **Options → Password**. Two-factor sign-in is under the options too.
+**Sign in.** Open the service's domain and enter `TRILIUM_PASSWORD` from the **Variables** tab. There is no user name: a Trilium server belongs to one person. The variable is only used on the first start, so change the password later in Trilium under **Options → Password & Auth**. Two-factor sign-in is in the options too, under **MFA**.
 
 **Sync the desktop app.** On a computer without notes yet, install Trilium, choose to connect to a server in its setup screen, and enter the service's `https://` address and your password. Use the same Trilium version on both sides, 0.109.0 here.
 
@@ -37,7 +37,9 @@
 
 **First start.** Trilium begins with its example notes, which show what it can do and can be deleted. Set `TRILIUM_DEMO_NOTES` to `false` before deploying for an empty tree. `TRILIUM_LANGUAGE` sets the interface language.
 
-**Memory and cost.** In our tests Trilium used about 100 MB at rest and under 300 MB while importing files, roughly $1 to $3 a month at Railway's price of $10 per GB plus a little CPU and storage. It fits plans with 0.5 GB per service.
+**Memory and cost.** In our tests Trilium used about 100 MB at rest, roughly $1 to $2 a month at Railway's price of $10 per GB plus a little CPU and storage. It fits plans with 0.5 GB per service, where importing a 2,000-note ZIP worked.
+
+**Large files.** Trilium holds an uploaded file in memory several times over while saving it. With 0.5 GB, single files of 30 MB worked and one of 40 MB restarted the server without saving it; notes already there were not affected. With 1 GB, a 60 MB file worked.
 
 **Backups.** Trilium writes its backups to the same volume, so a lost volume takes them along, and they take space: allow about four times the size of your notes. Turn on Railway's volume backups as well, or download a backup from Trilium's options now and then.
 
